@@ -1,6 +1,6 @@
 # ГТП Раковски — demo site
 
-A demo website for **ПЕТКО ГЮРОВ 09 ЕООД**, an annual vehicle inspection (ГТП) point in Раковски.
+A demo website for an annual vehicle inspection (ГТП) point in Раковски.
 It is a proposal. The company has not approved it yet.
 
 - Static: plain HTML, CSS, JavaScript. No build step.
