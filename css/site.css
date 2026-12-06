@@ -1,0 +1,175 @@
+/* Demo site for a ГТП (annual vehicle inspection) point.
+   Bootstrap 5 does the grid and the parts; this file gives the look. */
+
+@font-face { font-family: "Unbounded"; font-weight: 200 900; font-display: swap;
+  src: url("../fonts/unbounded-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Unbounded"; font-weight: 200 900; font-display: swap;
+  src: url("../fonts/unbounded-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; font-weight: 200 800; font-display: swap;
+  src: url("../fonts/manrope-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Manrope"; font-weight: 200 800; font-display: swap;
+  src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --ink: #121417;        /* asphalt: dark surfaces, text */
+  --steel: #1d2127;      /* cards on dark */
+  --line-dark: #2c323a;
+  --sun: #ffc21a;        /* inspection sticker yellow */
+  --sun-deep: #e5a800;
+  --pass: #1f9d55;       /* "passed" green for checks */
+  --paper: #f4f1ea;      /* warm light section */
+  --muted: #5d6470;
+  --light-2: #b7bec8;
+
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Unbounded", "Manrope", system-ui, sans-serif;
+
+  --bs-body-font-family: var(--font-body);
+  --bs-body-color: var(--ink);
+  --bs-body-font-size: 1.0625rem;
+  --bs-body-line-height: 1.6;
+  --bs-link-color-rgb: 18, 20, 23;
+  --bs-border-radius: .75rem;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: #fff; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .brand-text, .price, .step-no { font-family: var(--font-display); letter-spacing: -.01em; }
+h2 { font-weight: 700; font-size: clamp(1.6rem, 1.1rem + 2vw, 2.5rem); margin-bottom: .75rem; }
+.text-sun { color: var(--sun) !important; }
+.text-muted-2 { color: var(--muted); }
+.text-light-2 { color: var(--light-2); }
+
+/* Demo notice */
+.demo-bar { background: repeating-linear-gradient(-45deg, var(--sun) 0 14px, #ffd451 14px 28px); color: var(--ink); padding: .4rem 1rem; font-weight: 600; }
+
+/* Buttons */
+.btn { font-weight: 700; border-radius: 999px; padding-inline: 1.25rem; }
+.btn-lg { padding: .8rem 1.6rem; font-size: 1.05rem; }
+.btn-sun { --bs-btn-bg: var(--sun); --bs-btn-border-color: var(--sun); --bs-btn-color: var(--ink);
+  --bs-btn-hover-bg: var(--sun-deep); --bs-btn-hover-border-color: var(--sun-deep); --bs-btn-hover-color: var(--ink);
+  --bs-btn-active-bg: var(--sun-deep); --bs-btn-active-border-color: var(--sun-deep); --bs-btn-active-color: var(--ink);
+  --bs-btn-focus-shadow-rgb: 255, 194, 26; }
+
+/* Navbar */
+.site-nav { background: rgba(18, 20, 23, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line-dark); }
+.site-nav .nav-link { font-weight: 600; color: #dfe3e8; }
+.site-nav .nav-link:hover, .site-nav .nav-link:focus { color: var(--sun); }
+.brand-mark { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+  background: var(--sun); color: var(--ink); font-size: 1.3rem; border: 3px solid var(--ink); box-shadow: 0 0 0 2px var(--sun); }
+.brand-text { font-weight: 700; font-size: 1.1rem; }
+
+/* Hero */
+.hero { position: relative; color: #fff; padding: clamp(4rem, 10vw, 8rem) 0 clamp(6rem, 12vw, 9rem);
+  background: linear-gradient(90deg, rgba(18,20,23,.95) 0%, rgba(18,20,23,.82) 45%, rgba(18,20,23,.35) 100%), url("../images/hero.jpg") center / cover no-repeat; }
+.hero-title { font-weight: 800; font-size: clamp(2.1rem, 1.2rem + 4vw, 4rem); line-height: 1.08; margin-bottom: 1.25rem; }
+.hero-lead { color: #d6dbe1; max-width: 36rem; }
+.eyebrow { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; font-size: .8rem; text-transform: uppercase;
+  letter-spacing: .12em; color: var(--sun); margin-bottom: .75rem; }
+.eyebrow-dark { color: #9a6a00; }
+
+/* The round inspection sticker */
+.sticker { width: 17rem; height: 17rem; border-radius: 50%; background: var(--sun); color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-12deg);
+  box-shadow: 0 0 0 10px rgba(255,194,26,.18), 0 30px 60px rgba(0,0,0,.45); border: 4px dashed rgba(18,20,23,.35); outline: 3px solid var(--sun); outline-offset: 6px; }
+.sticker-top, .sticker-bottom { font-family: var(--font-display); font-weight: 800; letter-spacing: .2em; font-size: 1rem; }
+.sticker-check { font-size: 4.5rem; line-height: 1; color: var(--pass); margin: .35rem 0; }
+.sticker-year { font-family: var(--font-display); font-weight: 900; font-size: 2.6rem; line-height: 1; }
+
+/* Info strip overlaps the hero */
+.info-strip { margin-top: -4rem; position: relative; z-index: 2; }
+.info-card { display: flex; gap: 1rem; align-items: flex-start; height: 100%; background: #fff; border-radius: 1rem; padding: 1.25rem 1.4rem;
+  box-shadow: 0 18px 40px rgba(18,20,23,.14); border-top: 4px solid var(--sun); }
+.info-card > i { font-size: 1.6rem; color: var(--ink); background: var(--paper); border-radius: .75rem; width: 3rem; height: 3rem; display: grid; place-items: center; flex: none; }
+.info-label { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+.info-value { font-weight: 700; line-height: 1.4; }
+.info-value a { text-decoration: none; }
+
+/* Sections */
+.section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.section-head { max-width: 40rem; margin-bottom: 2.25rem; }
+.section-dark { background: var(--ink); color: #fff; }
+.section-paper { background: var(--paper); }
+.section-sun { background: var(--sun); }
+.section-sun .eyebrow-dark { color: var(--ink); opacity: .7; }
+
+/* Vehicle tiles */
+.vehicle { height: 100%; text-align: center; border: 2px solid #e7e3da; border-radius: 1rem; padding: 1.5rem .75rem; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.vehicle i { font-size: 2.6rem; display: block; margin-bottom: .5rem; }
+.moto { width: 2.6rem; height: 2.6rem; display: block; margin: .15rem auto .6rem; }
+.price-card .moto { width: 2rem; height: 2rem; margin: 0; }
+.vehicle h3 { font-size: .95rem; font-weight: 700; margin-bottom: .25rem; }
+.vehicle p { margin: 0; color: var(--muted); font-size: .9rem; }
+.vehicle:hover { transform: translateY(-4px); border-color: var(--sun); box-shadow: 0 12px 28px rgba(18,20,23,.08); }
+
+/* Photo cards */
+.check-card { position: relative; margin: 0; border-radius: 1rem; overflow: hidden; aspect-ratio: 4 / 5; background: var(--steel); }
+.check-card img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); transition: transform .5s; }
+.check-card:hover img { transform: scale(1.05); }
+.check-card figcaption { position: absolute; inset: auto 0 0 0; padding: 2.5rem 1.1rem 1rem; font-family: var(--font-display); font-weight: 700;
+  background: linear-gradient(transparent, rgba(18,20,23,.92)); display: flex; align-items: center; gap: .5rem; }
+.check-card figcaption i { color: var(--sun); }
+
+/* Steps */
+.step { border-top: 1px solid var(--line-dark); padding-top: 1.25rem; height: 100%; }
+.step-no { display: block; font-size: 2.2rem; font-weight: 800; color: var(--sun); line-height: 1; margin-bottom: .6rem; }
+.steps h3 { font-size: 1.05rem; font-weight: 700; }
+.steps p { color: var(--light-2); margin: 0; }
+
+/* Documents */
+.doc-list li { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 1.25rem; border-radius: 1rem; background: var(--paper); margin-bottom: .75rem; }
+.doc-list i { color: var(--pass); font-size: 1.5rem; line-height: 1.2; }
+.doc-list strong { display: block; }
+.doc-list span { color: var(--muted); font-size: .95rem; }
+
+/* Prices */
+.price-card { position: relative; height: 100%; background: #fff; border-radius: 1rem; padding: 1.75rem 1.5rem; border: 2px solid transparent; box-shadow: 0 8px 24px rgba(18,20,23,.06); }
+.price-card > i { font-size: 2rem; }
+.price-card h3 { font-size: 1rem; font-weight: 700; margin: .75rem 0 .5rem; }
+.price { font-size: 2.4rem; font-weight: 800; }
+.price small { font-size: 1.1rem; color: var(--muted); }
+.price-card.featured { border-color: var(--ink); background: var(--ink); color: #fff; }
+.price-card.featured .price small { color: var(--light-2); }
+.badge-pop { position: absolute; top: -.8rem; right: 1.25rem; background: var(--sun); color: var(--ink); font-weight: 800; font-size: .75rem; padding: .3rem .75rem; border-radius: 999px; }
+
+/* SMS phone */
+.phone { max-width: 24rem; margin-inline: auto; background: var(--ink); color: #fff; border-radius: 2rem; padding: 1.25rem; box-shadow: 0 30px 60px rgba(18,20,23,.3); border: 6px solid #2a2f36; }
+.phone-head { font-weight: 700; padding-bottom: .9rem; border-bottom: 1px solid var(--line-dark); margin-bottom: 1rem; display: flex; gap: .5rem; align-items: center; }
+.phone-head i { color: var(--sun); }
+.sms { background: #2a2f36; border-radius: 1.1rem 1.1rem 1.1rem .3rem; padding: .9rem 1rem; line-height: 1.5; }
+.sms-time { font-size: .75rem; color: var(--light-2); margin-top: .35rem; }
+
+/* FAQ */
+.faq { --bs-accordion-border-color: #e7e3da; --bs-accordion-active-bg: var(--paper); --bs-accordion-active-color: var(--ink);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem rgba(255,194,26,.5); --bs-accordion-border-radius: 1rem; --bs-accordion-inner-border-radius: 1rem; }
+.faq .accordion-button { font-weight: 700; }
+
+/* Contacts */
+.contact-list li { display: flex; gap: .9rem; align-items: flex-start; margin-bottom: 1rem; }
+.contact-list i { color: var(--sun); font-size: 1.25rem; }
+.contact-list a { color: #fff; }
+.map { border-radius: 1rem; overflow: hidden; border: 4px solid var(--steel); }
+.map iframe { border: 0; filter: grayscale(.3); }
+
+/* Footer */
+.site-footer { background: #0b0c0e; color: var(--light-2); padding: 1.5rem 0; font-size: .9rem; }
+
+/* Floating call button on phones and tablets */
+.call-fab { position: fixed; right: 1rem; bottom: 1rem; z-index: 1030; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--sun); color: var(--ink);
+  display: grid; place-items: center; font-size: 1.5rem; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+
+@media (max-width: 575.98px) {
+  .hero { background-position: 70% center; }
+  .info-card { padding: 1rem 1.1rem; }
+  .vehicle i { font-size: 2.2rem; }
+  .moto { width: 2.2rem; height: 2.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .vehicle, .check-card img { transition: none; }
+}

@@ -1,0 +1,3 @@
+# Demo site: no search engines.
+User-agent: *
+Disallow: /
